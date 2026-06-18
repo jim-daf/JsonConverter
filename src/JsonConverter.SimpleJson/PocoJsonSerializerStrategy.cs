@@ -260,8 +260,10 @@ class PocoJsonSerializerStrategy : IJsonSerializerStrategy
 
             return obj;
         }
-        catch (System.IndexOutOfRangeException)
+        catch (System.IndexOutOfRangeException ex)
         {
+            // Graceful degradation: log the edge case, but do not crash the caller.
+            System.Diagnostics.Debug.WriteLine("DeserializeObject swallowed IndexOutOfRangeException: " + ex);
             return default!;
         }
     }
